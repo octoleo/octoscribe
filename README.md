@@ -408,3 +408,22 @@ project.
 ## License
 
 See [LICENSE](LICENSE).
+
+## Ubuntu packages
+
+The [OctoLeo package feed](https://get.vastdevelopmentmethod.com/assets/install.html?owner=octoleo)
+serves stable releases for Ubuntu 26.04 (Resolute) on AMD64.
+From a trusted checkout, run the feed setup once. It verifies the registry key
+against [.github/vdm-apt-fingerprint](.github/vdm-apt-fingerprint) and configures APT's `Signed-By` keyring.
+
+```bash
+sudo bash scripts/configure-vdm-apt.sh
+sudo apt update
+apt-cache policy octoscribe
+sudo apt install octoscribe
+sudo apt install --only-upgrade octoscribe
+sudo apt remove octoscribe
+```
+
+The package uses Ubuntu’s Python libraries. Ubuntu 24.04 ships older OpenAI and
+Telethon libraries than the CLI requires.
